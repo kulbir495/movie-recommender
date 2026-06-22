@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Movie Recommender Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/portfolio.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="p-nav">
+        <a href="/" class="p-nav-logo">← Back to App</a>
+        <div class="p-nav-links">
+            <a href="#about">About</a>
+            <a href="#project">Project</a>
+            <a href="#tech">Tech Stack</a>
+            <a href="#how-it-works">How It Works</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="p-hero">
+        <div class="p-hero-content">
+            <div class="p-badge">Internship Project · 2024</div>
+            <h1 class="p-name">Your Name</h1>
+            <h2 class="p-role">Machine Learning & Backend Developer</h2>
+            <p class="p-bio">
+                Passionate about building intelligent systems that solve real problems. 
+                This project demonstrates my ability to implement hybrid ML algorithms, 
+                build REST APIs, and create intuitive user interfaces.
+            </p>
+            <div class="p-links">
+                <a href="/" class="p-btn p-btn-primary">🎬 View Live Project</a>
+                <a href="https://github.com" target="_blank" class="p-btn p-btn-ghost">GitHub ↗</a>
+                <a href="mailto:your@email.com" class="p-btn p-btn-ghost">Contact ↗</a>
+            </div>
+        </div>
+        <div class="p-avatar-section">
+            <div class="p-avatar">
+                <span>YN</span>
+            </div>
+            <div class="p-skills-float">
+                <span class="skill-float">Python</span>
+                <span class="skill-float">Flask</span>
+                <span class="skill-float">ML</span>
+                <span class="skill-float">scikit-learn</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Section -->
+    <section id="project" class="p-section">
+        <div class="p-container">
+            <div class="p-section-label">FEATURED PROJECT</div>
+            <h2 class="p-section-title">CineMatch — Hybrid Movie Recommender</h2>
+
+            <div class="p-project-grid">
+                <div class="p-project-main">
+                    <p class="p-project-desc">
+                        A production-ready movie recommendation system that combines two machine learning approaches 
+                        into a single hybrid engine. Built with Python, Flask, and scikit-learn to demonstrate 
+                        real-world ML system design.
+                    </p>
+
+                    <div class="p-feature-list">
+                        <div class="p-feature">
+                            <span class="p-feature-icon">🎭</span>
+                            <div>
+                                <strong>Content-Based Filtering</strong>
+                                <p>TF-IDF vectorization on movie genres + cosine similarity matrix for genre-aware recommendations</p>
+                            </div>
+                        </div>
+                        <div class="p-feature">
+                            <span class="p-feature-icon">👥</span>
+                            <div>
+                                <strong>Collaborative Filtering</strong>
+                                <p>Item-based similarity using user rating profiles. Aggregates preferences from liked movies</p>
+                            </div>
+                        </div>
+                        <div class="p-feature">
+                            <span class="p-feature-icon">🔀</span>
+                            <div>
+                                <strong>Hybrid Engine</strong>
+                                <p>Weighted blend (40% content + 60% collaborative) that adapts based on user history depth</p>
+                            </div>
+                        </div>
+                        <div class="p-feature">
+                            <span class="p-feature-icon">⚡</span>
+                            <div>
+                                <strong>REST API</strong>
+                                <p>Flask endpoints for rating, recommendations, genre filtering — all JSON-based</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-project-stats">
+                    <div class="p-stat-card">
+                        <span class="p-stat-num">50+</span>
+                        <span class="p-stat-label">Movies in Dataset</span>
+                    </div>
+                    <div class="p-stat-card">
+                        <span class="p-stat-num">2</span>
+                        <span class="p-stat-label">ML Algorithms</span>
+                    </div>
+                    <div class="p-stat-card">
+                        <span class="p-stat-num">5</span>
+                        <span class="p-stat-label">API Endpoints</span>
+                    </div>
+                    <div class="p-stat-card">
+                        <span class="p-stat-num">100%</span>
+                        <span class="p-stat-label">Python Backend</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="tech" class="p-section p-section-dark">
+        <div class="p-container">
+            <div class="p-section-label">TECHNOLOGY</div>
+            <h2 class="p-section-title">Tech Stack</h2>
+            <div class="p-tech-grid">
+                <div class="p-tech-card">
+                    <div class="p-tech-icon">🐍</div>
+                    <strong>Python 3.x</strong>
+                    <p>Core language for backend and ML logic</p>
+                </div>
+                <div class="p-tech-card">
+                    <div class="p-tech-icon">⚗️</div>
+                    <strong>Flask</strong>
+                    <p>Lightweight REST API framework</p>
+                </div>
+                <div class="p-tech-card">
+                    <div class="p-tech-icon">🧠</div>
+                    <strong>scikit-learn</strong>
+                    <p>TF-IDF vectorizer, cosine similarity</p>
+                </div>
+                <div class="p-tech-card">
+                    <div class="p-tech-icon">🐼</div>
+                    <strong>Pandas & NumPy</strong>
+                    <p>Data manipulation and matrix ops</p>
+                </div>
+                <div class="p-tech-card">
+                    <div class="p-tech-icon">🎨</div>
+                    <strong>HTML/CSS/JS</strong>
+                    <p>Responsive frontend without frameworks</p>
+                </div>
+                <div class="p-tech-card">
+                    <div class="p-tech-icon">📊</div>
+                    <strong>CSV Dataset</strong>
+                    <p>50+ movies with genres and ratings</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="p-section">
+        <div class="p-container">
+            <div class="p-section-label">ALGORITHM</div>
+            <h2 class="p-section-title">How It Works</h2>
+            <div class="p-steps">
+                <div class="p-step">
+                    <div class="p-step-num">01</div>
+                    <div class="p-step-content">
+                        <h3>Data Ingestion</h3>
+                        <p>Movie dataset loaded with Pandas. Genres parsed as multi-label features for downstream vectorization.</p>
+                        <code>movies_df = pd.read_csv('movies.csv')</code>
+                    </div>
+                </div>
+                <div class="p-step">
+                    <div class="p-step-num">02</div>
+                    <div class="p-step-content">
+                        <h3>TF-IDF Vectorization</h3>
+                        <p>Genre strings transformed into TF-IDF matrix. Each movie becomes a vector in genre-space.</p>
+                        <code>tfidf = TfidfVectorizer(tokenizer=lambda x: x.split('|'))</code>
+                    </div>
+                </div>
+                <div class="p-step">
+                    <div class="p-step-num">03</div>
+                    <div class="p-step-content">
+                        <h3>Cosine Similarity Matrix</h3>
+                        <p>Pairwise cosine similarity computed for all movie pairs. O(n²) matrix cached at startup.</p>
+                        <code>sim_matrix = cosine_similarity(tfidf_matrix)</code>
+                    </div>
+                </div>
+                <div class="p-step">
+                    <div class="p-step-num">04</div>
+                    <div class="p-step-content">
+                        <h3>Hybrid Blending</h3>
+                        <p>Content scores (40%) + collaborative scores (60%) weighted and merged. Adapts to user history depth.</p>
+                        <code>hybrid_score = 0.4 * content + 0.6 * collab</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="p-contact">
+        <div class="p-container">
+            <h2>Let's Connect</h2>
+            <p>Open to internship opportunities and collaborations</p>
+            <div class="p-contact-links">
+                <a href="mailto:your@email.com" class="p-btn p-btn-primary">📧 your@email.com</a>
+                <a href="https://linkedin.com" target="_blank" class="p-btn p-btn-ghost">LinkedIn ↗</a>
+                <a href="https://github.com" target="_blank" class="p-btn p-btn-ghost">GitHub ↗</a>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineMatch — Movie Recommender</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d0d14;--card:#13131f;--border:#1f1f30;
+  --gold:#f5c518;--gold2:#d4a017;
+  --text:#f2ede4;--muted:#7a7490;
+  --red:#e05252;--green:#4ade80;
+  --r:14px;--font:'Space Grotesk',sans-serif;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh}
+
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 2rem;border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:99;
+  background:rgba(13,13,20,0.95);backdrop-filter:blur(10px);
+}
+.logo{font-size:1.3rem;font-weight:700;letter-spacing:-0.02em}
+.logo span{color:var(--gold)}
+.user-pill{font-size:0.75rem;background:var(--card);border:1px solid var(--border);padding:4px 12px;border-radius:20px;color:var(--muted)}
+.user-pill b{color:var(--gold)}
+
+.hero{text-align:center;padding:4rem 2rem 2rem}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;margin-bottom:0.8rem}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:var(--muted);font-size:1rem;max-width:460px;margin:0 auto 2rem}
+
+.genre-bar{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  padding:0 1.5rem 2.5rem;max-width:900px;margin:0 auto;
+}
+.genre-btn{
+  background:var(--card);border:1px solid var(--border);color:var(--muted);
+  padding:8px 18px;border-radius:30px;font-family:var(--font);font-size:0.85rem;
+  cursor:pointer;transition:all 0.18s;font-weight:500;
+}
+.genre-btn:hover{border-color:var(--gold);color:var(--text)}
+.genre-btn.active{background:var(--gold);color:#000;border-color:var(--gold);font-weight:600}
+
+.section-label{
+  font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);padding:0 2rem 1rem;max-width:1200px;margin:0 auto;
+}
+
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+  gap:16px;padding:0 2rem 4rem;max-width:1200px;margin:0 auto;
+}
+
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  overflow:hidden;cursor:pointer;transition:transform 0.2s,border-color 0.2s;
+  position:relative;
+}
+.card:hover{transform:translateY(-4px);border-color:#3a3a55}
+.card.rated{border-color:var(--gold)}
+
+.poster{
+  width:100%;aspect-ratio:2/3;object-fit:cover;display:block;
+  background:linear-gradient(135deg,#1a1a2e,#16213e);
+}
+.poster-placeholder{
+  width:100%;aspect-ratio:2/3;
+  background:linear-gradient(135deg,#1a1a2e,#16213e);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;
+}
+
+.card-body{padding:10px 12px 12px}
+.card-title{font-size:0.85rem;font-weight:600;line-height:1.3;margin-bottom:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-year{font-size:0.72rem;color:var(--muted);margin-bottom:8px}
+.card-imdb{font-size:0.72rem;color:var(--gold);font-weight:600}
+
+.stars{display:flex;gap:3px;margin-top:8px}
+.star{background:none;border:none;color:#3a3a55;font-size:1.15rem;
+  cursor:pointer;padding:0;transition:color 0.1s,transform 0.1s;line-height:1}
+.star:hover,.star.on{color:var(--gold);transform:scale(1.15)}
+.rated-tag{font-size:0.65rem;color:var(--green);margin-top:4px;font-weight:500}
+
+.rec-badge{
+  position:absolute;top:8px;left:8px;
+  background:rgba(245,197,24,0.92);color:#000;
+  font-size:0.62rem;font-weight:700;padding:3px 8px;border-radius:20px;
+  letter-spacing:0.05em;
+}
+
+.algo-section{
+  max-width:900px;margin:0 auto;padding:0 2rem 2.5rem;
+}
+.algo-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1rem}
+.algo-btn{
+  background:var(--card);border:1px solid var(--border);color:var(--muted);
+  padding:7px 16px;border-radius:8px;font-family:var(--font);font-size:0.83rem;
+  cursor:pointer;transition:all 0.18s;
+}
+.algo-btn.active{background:rgba(245,197,24,0.15);color:var(--gold);border-color:var(--gold)}
+.pick-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.movie-select{
+  flex:1;min-width:200px;background:var(--card);color:var(--text);
+  border:1px solid var(--border);border-radius:8px;padding:9px 12px;
+  font-family:var(--font);font-size:0.85rem;appearance:none;cursor:pointer;
+}
+.go-btn{
+  background:var(--gold);color:#000;border:none;padding:9px 22px;
+  border-radius:8px;font-family:var(--font);font-size:0.88rem;font-weight:600;
+  cursor:pointer;white-space:nowrap;transition:background 0.2s;
+}
+.go-btn:hover{background:var(--gold2)}
+.go-btn:disabled{opacity:0.6;cursor:default}
+
+.toast{
+  position:fixed;bottom:1.5rem;right:1.5rem;
+  background:var(--card);border:1px solid var(--gold);
+  color:var(--text);padding:10px 16px;border-radius:10px;
+  font-size:0.85rem;z-index:999;display:none;
+  animation:pop 0.25s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:600px){
+  header{padding:0.8rem 1rem}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:0 1rem 3rem}
+  .genre-bar{padding:0 1rem 2rem}
+  .algo-section{padding:0 1rem 2rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Cine<span>Match</span></div>
+  <div class="user-pill">User: <b>{{ user_id }}</b></div>
+</header>
+
+<section class="hero">
+  <h1>Find your favorite<br><em>movies here</em></h1>
+  <p>Choose a genre, rate movies — AI will prepare</p>
+</section>
+
+<!-- Genre Filter -->
+<div class="genre-bar">
+  <button class="genre-btn active" data-genre="all">Sab</button>
+  {% for genre in genres %}
+  <button class="genre-btn" data-genre="{{ genre }}">{{ genre }}</button>
+  {% endfor %}
+</div>
+
+<!-- Recommender -->
+<div class="algo-section">
+  <div class="algo-row">
+    <button class="algo-btn active" data-mode="hybrid">🔀 Hybrid</button>
+    <button class="algo-btn" data-mode="content">🎭 Genre-Based</button>
+    <button class="algo-btn" data-mode="collaborative">👤 Taste-Based</button>
+  </div>
+  <div class="pick-row">
+    <select class="movie-select" id="base-movie">
+      <option value="">Select a movie (optional)</option>
+      {% for movie in movies %}
+      <option value="{{ movie.movie_id }}">{{ movie.title }} ({{ movie.year }})</option>
+      {% endfor %}
+    </select>
+    <button class="go-btn" id="rec-btn">Recommend →</button>
+  </div>
+</div>
+
+<p class="section-label" id="grid-label">Recommended movies</p>
+<div class="grid" id="movies-grid"></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MOVIES = {{ movies|tojson }};
+const TMDB_KEY = '8265bd1679663a7ea12ac168da84d2e';
+const POSTER_BASE = 'https://image.tmdb.org/t/p/w342';
+const posterCache = {};
+const userRatings = {};
+let currentMode = 'hybrid';
+let currentGenre = 'all';
+
+async function fetchPoster(title, year) {
+  const key = title + year;
+  if (posterCache[key] !== undefined) return posterCache[key];
+  try {
+    const q = encodeURIComponent(title);
+    const r = await fetch(`https://api.themoviedb.org/3/search/movie?api_key=${TMDB_KEY}&query=${q}&year=${year}&language=en-US`);
+    const d = await r.json();
+    const path = d.results?.[0]?.poster_path;
+    posterCache[key] = path ? POSTER_BASE + path : null;
+    return posterCache[key];
+  } catch { posterCache[key] = null; return null; }
+}
+
+function createCard(movie, recScore = null) {
+  const div = document.createElement('div');
+  div.className = 'card' + (userRatings[movie.movie_id] ? ' rated' : '');
+  div.dataset.genres = movie.genres;
+  div.dataset.id = movie.movie_id;
+
+  const userStar = userRatings[movie.movie_id] || 0;
+  const stars = [1,2,3,4,5].map(i =>
+    `<button class="star ${i <= userStar ? 'on' : ''}" data-v="${i}">★</button>`
+  ).join('');
+  const ratedHtml = userRatings[movie.movie_id]
+    ? `<div class="rated-tag">✓ ${userRatings[movie.movie_id]}/5 rated</div>` : '';
+  const badge = recScore ? `<div class="rec-badge">Match ${recScore}%</div>` : '';
+
+  div.innerHTML = `
+    ${badge}
+    <div class="poster-placeholder" data-title="${movie.title}" data-year="${movie.year}">🎬</div>
+    <div class="card-body">
+      <div class="card-title" title="${movie.title}">${movie.title}</div>
+      <div class="card-year">${movie.year}</div>
+      <div class="card-imdb">★ ${movie.rating} IMDb</div>
+      <div class="stars">${stars}</div>
+      ${ratedHtml}
+    </div>
+  `;
+
+  div.querySelectorAll('.star').forEach(s => {
+    s.addEventListener('mouseenter', () => hoverStars(div, +s.dataset.v));
+    s.addEventListener('mouseleave', () => hoverStars(div, userRatings[movie.movie_id] || 0));
+    s.addEventListener('click', e => { e.stopPropagation(); rateMovie(movie.movie_id, +s.dataset.v, div); });
+  });
+
+  fetchPoster(movie.title, movie.year).then(url => {
+    if (!url) return;
+    const ph = div.querySelector('.poster-placeholder');
+    if (!ph) return;
+    const img = document.createElement('img');
+    img.className = 'poster'; img.src = url; img.alt = movie.title; img.loading = 'lazy';
+    img.onerror = () => {};
+    ph.replaceWith(img);
+  });
+
+  return div;
+}
+
+function hoverStars(card, count) {
+  card.querySelectorAll('.star').forEach((s, i) => {
+    s.classList.toggle('on', i < count);
+  });
+}
+
+async function rateMovie(id, rating, card) {
+  userRatings[id] = rating;
+  card.classList.add('rated');
+  hoverStars(card, rating);
+  const rt = card.querySelector('.rated-tag');
+  if (rt) rt.textContent = `✓ ${rating}/5 rated`;
+  else {
+    const d = document.createElement('div');
+    d.className = 'rated-tag'; d.textContent = `✓ ${rating}/5 rated`;
+    card.querySelector('.card-body').appendChild(d);
+  }
+  try {
+    await fetch('/api/rate', {method:'POST',headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({movie_id: id, rating})});
+    toast(`⭐ ${rating}/5 saved! Recommendations improve kare ge.`);
+  } catch {}
+}
+
+function renderGrid(movies, scores = {}) {
+  const grid = document.getElementById('movies-grid');
+  grid.innerHTML = '';
+  movies.forEach(m => grid.appendChild(createCard(m, scores[m.movie_id] || null)));
+}
+
+function filterByGenre(genre) {
+  currentGenre = genre;
+  let filtered = MOVIES;
+  if (genre !== 'all') {
+    filtered = MOVIES.filter(m => m.genres.split('|').includes(genre));
+  }
+  document.getElementById('grid-label').textContent =
+    genre === 'all' ? 'Saari movies' : `${genre} movies (${filtered.length})`;
+  renderGrid(filtered);
+}
+
+document.querySelectorAll('.genre-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.genre-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterByGenre(btn.dataset.genre);
+  });
+});
+
+document.querySelectorAll('.algo-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.algo-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMode = btn.dataset.mode;
+  });
+});
+
+document.getElementById('rec-btn').addEventListener('click', async () => {
+  const btn = document.getElementById('rec-btn');
+  const movieId = document.getElementById('base-movie').value;
+  btn.disabled = true; btn.textContent = 'Finding the best movies...';
+  try {
+    const res = await fetch('/api/recommend', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({movie_id: movieId || null, mode: currentMode})
+    });
+    const data = await res.json();
+    const recs = data.recommendations || [];
+    if (!recs.length) { toast('Pehle kuch movies rate karo!'); return; }
+    const scores = {};
+    recs.forEach(r => { scores[r.movie_id] = Math.round(r.hybrid_score || r.similarity_score || r.cf_score || 0); });
+    document.getElementById('grid-label').textContent = `RECOMMENDATIONS FOR YOU (${recs.length})`;
+    document.querySelectorAll('.genre-btn').forEach(b => b.classList.remove('active'));
+    renderGrid(recs, scores);
+    document.getElementById('movies-grid').scrollIntoView({behavior:'smooth'});
+    toast('✨ Recommendations ready hain!');
+  } catch { toast('some error ,  try again.'); }
+  btn.disabled = false; btn.textContent = 'Recommend karo →';
+});
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 3200);
+}
+
+renderGrid(MOVIES);
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+movie_id,title,genres,year,rating,votes
+1,The Dark Knight,Action|Crime|Drama,2008,9.0,2500000
+2,Inception,Action|Adventure|Sci-Fi,2010,8.8,2200000
+3,Interstellar,Adventure|Drama|Sci-Fi,2014,8.6,1900000
+4,The Shawshank Redemption,Drama,1994,9.3,2600000
+5,Forrest Gump,Drama|Romance,1994,8.8,2000000
+6,The Matrix,Action|Sci-Fi,1999,8.7,1900000
+7,Pulp Fiction,Crime|Drama|Thriller,1994,8.9,2100000
+8,The Godfather,Crime|Drama,1972,9.2,1800000
+9,Fight Club,Drama|Thriller,1999,8.8,2000000
+10,Goodfellas,Biography|Crime|Drama,1990,8.7,1100000
+11,The Silence of the Lambs,Crime|Drama|Thriller,1991,8.6,1400000
+12,Schindler's List,Biography|Drama|History,1993,9.0,1400000
+13,The Lord of the Rings,Adventure|Drama|Fantasy,2003,9.0,1800000
+14,Star Wars: A New Hope,Action|Adventure|Fantasy,1977,8.6,1400000
+15,Avengers: Endgame,Action|Adventure|Drama,2019,8.4,1000000
+16,Parasite,Drama|Thriller,2019,8.5,800000
+17,Joker,Crime|Drama|Thriller,2019,8.4,1100000
+18,1917,Drama|War,2019,8.3,600000
+19,Get Out,Horror|Mystery|Thriller,2017,7.7,600000
+20,La La Land,Drama|Music|Romance,2016,8.0,500000
+21,Mad Max: Fury Road,Action|Adventure|Sci-Fi,2015,8.1,900000
+22,The Revenant,Adventure|Drama|Thriller,2015,8.0,700000
+23,Whiplash,Drama|Music,2014,8.5,700000
+24,Gone Girl,Drama|Mystery|Thriller,2014,8.1,800000
+25,Gravity,Drama|Sci-Fi|Thriller,2013,7.7,800000
+26,Django Unchained,Drama|Western,2012,8.4,1400000
+27,The Wolf of Wall Street,Biography|Comedy|Crime,2013,8.2,1300000
+28,Her,Drama|Romance|Sci-Fi,2013,8.0,600000
+29,12 Years a Slave,Biography|Drama|History,2013,8.1,600000
+30,The Grand Budapest Hotel,Adventure|Comedy|Crime,2014,8.1,800000
+31,Birdman,Comedy|Drama,2014,7.7,500000
+32,Ex Machina,Drama|Sci-Fi|Thriller,2014,7.7,600000
+33,The Martian,Drama|Sci-Fi,2015,8.0,800000
+34,Room,Drama|Thriller,2015,8.1,400000
+35,Spotlight,Biography|Crime|Drama,2015,8.1,500000
+36,Arrival,Drama|Mystery|Sci-Fi,2016,7.9,600000
+37,Hacksaw Ridge,Biography|Drama|History,2016,8.1,500000
+38,Dunkirk,Action|Drama|History,2017,7.9,600000
+39,Three Billboards,Crime|Drama,2017,8.1,500000
+40,Coco,Animation|Adventure|Family,2017,8.4,400000
+41,A Quiet Place,Drama|Horror|Sci-Fi,2018,7.5,400000
+42,Roma,Drama,2018,7.7,200000
+43,Green Book,Biography|Comedy|Drama,2018,8.2,400000
+44,Bohemian Rhapsody,Biography|Drama|Music,2018,7.9,500000
+45,Once Upon a Time in Hollywood,Comedy|Drama,2019,7.6,600000
+46,Ford v Ferrari,Action|Biography|Drama,2019,8.1,300000
+47,The Irishman,Biography|Crime|Drama,2019,7.8,300000
+48,Knives Out,Comedy|Crime|Drama|Mystery,2019,7.9,600000
+49,Tenet,Action|Sci-Fi|Thriller,2020,7.4,500000
+50,Soul,Animation|Adventure|Comedy,2020,8.1,300000
